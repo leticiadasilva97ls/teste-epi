@@ -6,123 +6,182 @@
     <title>Jota Wall - Sistema de Controle de EPIs</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #029ED9 0%, #0E6883 100%);
-            min-height: 100vh; padding: 20px;
+            min-height: 100vh;
+            padding: 20px;
         }
+
         .container { max-width: 900px; margin: 0 auto; }
+
         .header {
-            background: white; padding: 30px; border-radius: 15px 15px 0 0;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1); text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
         }
         .logo-container { margin-bottom: 20px; }
         .logo-container img { max-width: 250px; height: auto; }
         .header h1 { color: #0E6883; font-size: 1.8em; margin-bottom: 10px; font-weight: 700; }
         .header p  { color: #666; font-size: 1em; }
+
         .form-container {
-            background: white; padding: 40px; border-radius: 0 0 15px 15px;
+            background: white;
+            padding: 40px;
+            border-radius: 0 0 15px 15px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
+
         .section { display: none; }
         .section.active { display: block; }
+
         .section-title {
             color: #0E6883; font-size: 1.5em; margin-bottom: 20px;
             padding-bottom: 10px; border-bottom: 3px solid #029ED9; font-weight: 700;
         }
+
         .form-group { margin-bottom: 25px; }
         .form-group label { display: block; color: #333; font-weight: 600; margin-bottom: 8px; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0;
-            border-radius: 8px; font-size: 1em; transition: border-color 0.3s; font-family: inherit;
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%; padding: 12px 15px;
+            border: 2px solid #e0e0e0; border-radius: 8px;
+            font-size: 1em; transition: border-color 0.3s; font-family: inherit;
         }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            outline: none; border-color: #029ED9; box-shadow: 0 0 0 3px rgba(2,158,217,0.1);
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none; border-color: #029ED9;
+            box-shadow: 0 0 0 3px rgba(2,158,217,0.1);
         }
+
         .radio-group { display: flex; flex-direction: column; gap: 15px; }
         .radio-option {
             display: flex; align-items: center; padding: 15px;
             border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s;
         }
         .radio-option:hover { border-color: #029ED9; background: #f0f9fd; }
-        .radio-option input[type="radio"] { width: 20px; height: 20px; margin-right: 15px; accent-color: #029ED9; }
+        .radio-option input[type="radio"] {
+            width: 20px; height: 20px; margin-right: 15px; accent-color: #029ED9;
+        }
         .radio-option label { cursor: pointer; margin: 0; font-size: 1.1em; }
+
         .colaborador-card {
             background: #f0f9fd; padding: 20px; border-radius: 10px;
             margin-bottom: 15px; border-left: 4px solid #029ED9; position: relative;
         }
         .colaborador-card h4 { color: #0E6883; margin-bottom: 15px; font-weight: 700; }
+
         .item-epi {
             background: white; padding: 15px; margin-bottom: 10px;
             border-radius: 8px; border: 1px solid #e0e0e0; position: relative;
         }
         .remove-item-btn {
-            position: absolute; top: 10px; right: 10px; background: #ff6b6b; color: white;
-            border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; font-weight: 600;
+            position: absolute; top: 10px; right: 10px;
+            background: #ff6b6b; color: white; border: none;
+            padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; font-weight: 600;
         }
         .remove-btn {
-            position: absolute; top: 15px; right: 15px; background: #ff4757; color: white;
-            border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: 600;
+            position: absolute; top: 15px; right: 15px;
+            background: #ff4757; color: white; border: none;
+            padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: 600;
         }
+
         .add-btn {
-            background: #029ED9; color: white; border: none; padding: 12px 25px;
-            border-radius: 8px; font-size: 0.95em; font-weight: 700; cursor: pointer;
-            transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+            background: #029ED9; color: white; border: none;
+            padding: 12px 25px; border-radius: 8px; font-size: 0.95em; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; display: inline-flex;
+            align-items: center; gap: 8px; margin-top: 10px;
         }
         .add-btn:hover { background: #0287bd; transform: translateY(-2px); }
         .add-btn.secondary { background: #4CAF50; padding: 10px 20px; font-size: 0.9em; }
+
         .estoque-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
-        .estoque-item { background: #f0f9fd; padding: 15px; border-radius: 8px; border-left: 3px solid #029ED9; }
+        .estoque-item {
+            background: #f0f9fd; padding: 15px; border-radius: 8px; border-left: 3px solid #029ED9;
+        }
         .estoque-item > label { display: block; color: #0E6883; font-weight: 700; margin-bottom: 10px; }
         .quantidade-options { display: flex; flex-wrap: wrap; gap: 8px; }
         .quantidade-btn {
-            padding: 8px 15px; border: 2px solid #e0e0e0; border-radius: 6px;
-            background: white; cursor: pointer; transition: all 0.3s; font-size: 0.95em; font-weight: 600;
+            padding: 8px 15px; border: 2px solid #e0e0e0;
+            border-radius: 6px; background: white; cursor: pointer;
+            transition: all 0.3s; font-size: 0.95em; font-weight: 600;
         }
         .quantidade-btn:hover { border-color: #029ED9; background: #f0f9fd; }
         .quantidade-btn.selected { background: #029ED9; color: white; border-color: #029ED9; }
+
+        /* ID Preview box */
+        .id-preview-box {
+            background: #e8f4f8; border: 2px solid #029ED9;
+            border-radius: 12px; padding: 20px; margin-bottom: 25px; text-align: center;
+        }
+        .id-preview-box .label {
+            font-size: 0.9em; color: #555; margin-bottom: 8px; font-weight: 600;
+        }
+        .id-preview-box .id-value {
+            font-size: 2em; font-weight: 800; color: #0E6883; letter-spacing: 2px;
+        }
+        .id-preview-box .id-hint {
+            font-size: 0.82em; color: #777; margin-top: 6px;
+        }
+        .id-loading { font-size: 1em; color: #888; }
+
         .submit-btn {
             background: linear-gradient(135deg, #029ED9 0%, #0E6883 100%);
-            color: white; border: none; padding: 18px 50px; border-radius: 10px;
-            font-size: 1.2em; font-weight: 700; cursor: pointer; transition: all 0.3s;
-            width: 100%; margin-top: 30px;
+            color: white; border: none; padding: 18px 50px;
+            border-radius: 10px; font-size: 1.2em; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 30px;
         }
         .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(2,158,217,0.4); }
         .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
         .back-btn {
-            background: #6c757d; color: white; border: none; padding: 12px 25px;
-            border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer;
-            margin-bottom: 20px; transition: background 0.3s;
+            background: #6c757d; color: white; border: none;
+            padding: 12px 25px; border-radius: 8px; font-size: 1em;
+            font-weight: 600; cursor: pointer; margin-bottom: 20px;
         }
         .back-btn:hover { background: #5a6268; }
+
         .info-box {
             background: #fff3cd; border-left: 4px solid #ffc107;
             padding: 15px; border-radius: 8px; margin-bottom: 20px; color: #856404;
         }
         .info-box strong { display: block; margin-bottom: 5px; }
+
+        /* Busca */
         .busca-row { display: flex; gap: 10px; }
         .busca-row input { flex: 1; }
         .busca-btn {
-            background: #029ED9; color: white; border: none; padding: 12px 22px;
-            border-radius: 8px; cursor: pointer; font-weight: 700; white-space: nowrap; transition: background 0.3s;
+            background: #029ED9; color: white; border: none;
+            padding: 12px 22px; border-radius: 8px; cursor: pointer;
+            font-weight: 700; font-size: 1em; white-space: nowrap; transition: background 0.3s;
         }
         .busca-btn:hover { background: #0287bd; }
         .busca-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* Card info pedido */
         .pedido-info-card {
             display: none; background: #e3f2fd; border-radius: 10px;
             padding: 20px; margin: 20px 0; border-left: 4px solid #2196F3;
         }
         .pedido-info-card p { margin: 6px 0; color: #1565C0; }
+
+        /* Itens com checkbox */
         .itens-box {
             display: none; background: #f8f9fa; border-radius: 10px;
             padding: 20px; margin: 20px 0; border-left: 4px solid #029ED9;
         }
         .itens-box h3   { color: #0E6883; margin-bottom: 8px; }
         .itens-box .hint { color: #666; font-size: 0.9em; margin-bottom: 15px; }
+
         .item-cb-row {
-            display: flex; align-items: center; padding: 12px 15px; margin: 6px 0;
-            background: white; border: 2px solid #e0e0e0; border-radius: 8px;
-            cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center; padding: 12px 15px;
+            margin: 6px 0; background: white; border: 2px solid #e0e0e0;
+            border-radius: 8px; cursor: pointer; transition: all 0.3s;
         }
         .item-cb-row:hover { border-color: #029ED9; }
         .item-cb-row.checked { background: #e8f5e9; border-color: #4CAF50; }
@@ -131,23 +190,33 @@
             cursor: pointer; accent-color: #4CAF50; flex-shrink: 0;
         }
         .item-cb-row label { cursor: pointer; flex: 1; color: #333; }
+
+        /* Sucesso */
         .success-message {
-            display: none; background: #d4edda; border: 2px solid #c3e6cb;
-            color: #155724; padding: 30px; border-radius: 10px; text-align: center;
+            display: none; background: #d4edda;
+            border: 2px solid #c3e6cb; color: #155724;
+            padding: 30px; border-radius: 10px; text-align: center;
         }
         .success-message.show { display: block; }
         .success-message h3 { margin-bottom: 10px; font-size: 1.3em; font-weight: 700; }
         .success-message .pedido-id {
-            font-size: 1.8em; font-weight: bold; color: #029ED9;
-            margin: 15px 0; padding: 15px; background: white; border-radius: 8px;
+            font-size: 2.2em; font-weight: 800; color: #0E6883;
+            margin: 15px 0; padding: 20px; background: white;
+            border-radius: 10px; border: 2px dashed #029ED9; letter-spacing: 3px;
         }
+        .success-message .id-instrucao {
+            font-size: 0.95em; color: #555; margin-top: 8px;
+        }
+
+        /* Spinner */
         @keyframes spin { to { transform: rotate(360deg); } }
         .spinner {
             display: inline-block; width: 16px; height: 16px;
-            border: 3px solid rgba(255,255,255,0.4); border-top-color: white;
+            border: 3px solid #ccc; border-top-color: #029ED9;
             border-radius: 50%; animation: spin 0.8s linear infinite;
             vertical-align: middle; margin-left: 6px;
         }
+
         @media (max-width: 768px) {
             .form-container { padding: 20px; }
             .header h1 { font-size: 1.3em; }
@@ -158,6 +227,7 @@
 </head>
 <body>
 <div class="container">
+
     <div class="header">
         <div class="logo-container">
             <img src="https://raw.githubusercontent.com/jotawall/assets/main/logo.png"
@@ -169,7 +239,7 @@
 
     <div class="form-container">
 
-        <!-- SELEÇÃO INICIAL -->
+        <!-- ══════════════ SELEÇÃO INICIAL ══════════════ -->
         <div id="selecao-inicial" class="section active">
             <h2 class="section-title">Escolha uma opção</h2>
             <div class="radio-group">
@@ -184,10 +254,11 @@
             </div>
         </div>
 
-        <!-- DADOS DA SOLICITAÇÃO -->
+        <!-- ══════════════ DADOS DA SOLICITAÇÃO ══════════════ -->
         <div id="dados-solicitacao" class="section">
             <button class="back-btn" onclick="showOnly('selecao-inicial')">← Voltar</button>
             <h2 class="section-title">Dados da Solicitação</h2>
+
             <div class="form-group">
                 <label for="obra">Obra *</label>
                 <select id="obra">
@@ -202,34 +273,49 @@
                     <option>Kallas - YEP Pinheiro</option>
                 </select>
             </div>
+
             <div class="form-group">
                 <label for="encarregado">Nome do Encarregado *</label>
                 <input type="text" id="encarregado" placeholder="Digite o nome do encarregado">
             </div>
+
             <button class="submit-btn" onclick="avancarParaColaboradores()">Continuar →</button>
         </div>
 
-        <!-- COLABORADORES -->
+        <!-- ══════════════ COLABORADORES ══════════════ -->
         <div id="secao-colaboradores" class="section">
             <button class="back-btn" onclick="showOnly('dados-solicitacao')">← Voltar</button>
             <h2 class="section-title">Pedidos por Colaborador</h2>
+
             <div class="info-box">
                 <strong>Instruções:</strong>
                 Adicione cada colaborador e seus itens. Você pode adicionar vários itens por colaborador.
             </div>
+
             <div id="colaboradores-lista"></div>
             <button class="add-btn" onclick="adicionarColaborador()">+ Adicionar Colaborador</button>
             <button class="submit-btn" onclick="avancarParaEstoque()">Continuar →</button>
         </div>
 
-        <!-- ESTOQUE -->
+        <!-- ══════════════ ESTOQUE ══════════════ -->
         <div id="secao-estoque" class="section">
             <button class="back-btn" onclick="showOnly('secao-colaboradores')">← Voltar</button>
             <h2 class="section-title">Pedido para Estoque da Obra</h2>
+
+            <!-- ID gerado antecipadamente e exibido ao encarregado -->
+            <div class="id-preview-box">
+                <div class="label">📋 ID do seu pedido</div>
+                <div class="id-value" id="id-preview-valor">
+                    <span class="id-loading">🔄 Gerando... <span class="spinner"></span></span>
+                </div>
+                <div class="id-hint">Anote este número para confirmar a entrega depois.</div>
+            </div>
+
             <div class="info-box">
                 <strong>Opcional:</strong>
                 Selecione as quantidades para estoque. Deixe em branco se não precisar.
             </div>
+
             <div class="estoque-grid">
                 <div class="estoque-item">
                     <label>Luva G</label>
@@ -248,12 +334,13 @@
                     <div class="quantidade-options" id="protetor-opts"></div>
                 </div>
             </div>
+
             <button class="submit-btn" id="btn-enviar-sol" onclick="enviarSolicitacao(this)">
                 📤 Enviar Solicitação
             </button>
         </div>
 
-        <!-- CONFIRMAÇÃO DE ENTREGA -->
+        <!-- ══════════════ CONFIRMAÇÃO DE ENTREGA ══════════════ -->
         <div id="secao-confirmacao" class="section">
             <button class="back-btn" onclick="showOnly('selecao-inicial')">← Voltar</button>
             <h2 class="section-title">Confirmação de Entrega</h2>
@@ -276,39 +363,42 @@
             <div class="pedido-info-card" id="pedido-info-card">
                 <p><strong>📍 Obra:</strong> <span id="pi-obra"></span></p>
                 <p><strong>👤 Encarregado:</strong> <span id="pi-encarregado"></span></p>
-                <p><strong>📅 Solicitado em:</strong> <span id="pi-data"></span></p>
+                <p><strong>📅 Data da Solicitação:</strong> <span id="pi-data"></span></p>
                 <p><strong>📊 Status:</strong> <span id="pi-status"></span></p>
             </div>
 
             <!-- Itens com checkbox -->
             <div class="itens-box" id="itens-box">
                 <h3>📦 Itens Solicitados</h3>
-                <p class="hint">✅ <strong>Marque</strong> apenas os itens <strong>realmente entregues</strong>:</p>
+                <p class="hint">
+                    ✅ <strong>Marque</strong> apenas os itens que foram
+                    <strong>realmente entregues</strong>:
+                </p>
                 <div id="lista-itens-cb"></div>
             </div>
 
-            <!-- Campos data/obs/botão — aparecem só após busca bem-sucedida -->
-            <div id="campos-confirmacao" style="display:none">
-                <div class="form-group">
-                    <label for="input-data-entrega">Data da Entrega *</label>
-                    <input type="date" id="input-data-entrega">
-                </div>
-                <div class="form-group">
-                    <label for="input-observacao">Observações (opcional)</label>
-                    <textarea id="input-observacao" rows="4"
-                        placeholder="Ex: Calça sem estoque, será entregue na próxima semana"></textarea>
-                </div>
-                <button class="submit-btn" id="btn-confirmar" onclick="enviarConfirmacao(this)">
-                    ✅ Confirmar Entrega
-                </button>
+            <div class="form-group">
+                <label for="input-data-entrega">Data da Entrega *</label>
+                <input type="date" id="input-data-entrega">
             </div>
+
+            <div class="form-group">
+                <label for="input-observacao">Observações (opcional)</label>
+                <textarea id="input-observacao" rows="4"
+                    placeholder="Ex: Calça sem estoque, será entregue na próxima semana"></textarea>
+            </div>
+
+            <button class="submit-btn" id="btn-confirmar" onclick="enviarConfirmacao(this)">
+                ✅ Confirmar Entrega
+            </button>
         </div>
 
-        <!-- SUCESSO -->
+        <!-- ══════════════ SUCESSO ══════════════ -->
         <div id="success-message" class="success-message">
             <h3 id="succ-title">✅ Enviado com Sucesso!</h3>
-            <p id="succ-sub"></p>
+            <p id="succ-sub">Guarde o ID abaixo para confirmar a entrega depois:</p>
             <div class="pedido-id" id="succ-id"></div>
+            <p class="id-instrucao" id="succ-instrucao"></p>
             <button class="submit-btn" onclick="novoFormulario()" style="margin-top:20px">
                 🔄 Voltar ao Início
             </button>
@@ -318,37 +408,45 @@
 </div>
 
 <script>
-// ─── CONFIG ───────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
+// CONFIGURAÇÃO
+// ─────────────────────────────────────────────────────────────
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzwXHRQj-ZJAmnV5PF6N7A5vKedZC7ykfeTxBcf7znux2rK2kRRlqCdXLIi38QlJ2Yk0w/exec';
 const QUANTIDADES = [5, 10, 15, 20, 30, 40, 50];
 
 let colaboradorCounter = 0;
+let proximoIdPedido    = null; // ID buscado antecipadamente do servidor
 let formData = { obra: '', encarregado: '', colaboradores: [], estoque: {} };
 
-// ─── INIT ──────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────
 window.onload = () => {
     initEstoqueOptions();
     document.getElementById('input-data-entrega').valueAsDate = new Date();
 };
 
 function initEstoqueOptions() {
-    ['luva-g','luva-m','oculos','protetor'].forEach(chave => {
-        const container = document.getElementById(`${chave}-opts`);
+    ['luva-g','luva-m','oculos','protetor'].forEach(item => {
+        const container = document.getElementById(`${item}-opts`);
         QUANTIDADES.forEach(qtd => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'quantidade-btn';
             btn.textContent = qtd;
-            btn.onclick = () => toggleQuantidade(chave, qtd, btn);
+            btn.onclick = () => toggleQuantidade(item, qtd, btn);
             container.appendChild(btn);
         });
     });
 }
 
-// ─── NAV ───────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
+// NAVEGAÇÃO
+// ─────────────────────────────────────────────────────────────
 function showOnly(id) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
 }
 
 function selectAction(tipo) {
@@ -364,7 +462,7 @@ function avancarParaColaboradores() {
     const obra = document.getElementById('obra').value;
     const enc  = document.getElementById('encarregado').value.trim();
     if (!obra || !enc) { alert('Preencha todos os campos obrigatórios!'); return; }
-    formData.obra        = obra;
+    formData.obra = obra;
     formData.encarregado = enc;
     showOnly('secao-colaboradores');
     if (!document.getElementById('colaboradores-lista').children.length) adicionarColaborador();
@@ -375,12 +473,44 @@ function avancarParaEstoque() {
     if (!cols.length) { alert('Adicione pelo menos um colaborador com pelo menos um item!'); return; }
     formData.colaboradores = cols;
     showOnly('secao-estoque');
+    buscarProximoId(); // ← busca o ID antes de mostrar a tela
 }
 
-// ─── COLABORADORES ────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
+// BUSCAR PRÓXIMO ID (GET antes de enviar)
+// ─────────────────────────────────────────────────────────────
+function buscarProximoId() {
+    proximoIdPedido = null;
+    const elId  = document.getElementById('id-preview-valor');
+    const btnSend = document.getElementById('btn-enviar-sol');
+
+    elId.innerHTML = '<span class="id-loading">🔄 Gerando... <span class="spinner"></span></span>';
+    btnSend.disabled = true;
+
+    fetch(`${SCRIPT_URL}?acao=proximoId`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.status === 'success' && data.idPedido) {
+                proximoIdPedido  = data.idPedido;
+                elId.textContent = data.idPedido;
+                btnSend.disabled = false;
+            } else {
+                elId.textContent = '⚠️ Erro ao gerar ID';
+                btnSend.disabled = false; // deixa tentar mesmo assim
+            }
+        })
+        .catch(() => {
+            elId.textContent = '⚠️ Sem conexão';
+            btnSend.disabled = false;
+        });
+}
+
+// ─────────────────────────────────────────────────────────────
+// COLABORADORES
+// ─────────────────────────────────────────────────────────────
 function adicionarColaborador() {
     colaboradorCounter++;
-    const id   = colaboradorCounter;
+    const id = colaboradorCounter;
     const card = document.createElement('div');
     card.className = 'colaborador-card';
     card.id = `col-${id}`;
@@ -393,17 +523,18 @@ function adicionarColaborador() {
             <input type="text" class="col-nome" placeholder="Nome do colaborador">
         </div>
         <div id="itens-col-${id}"></div>
-        <button type="button" class="add-btn secondary" onclick="adicionarItem(${id})">+ Adicionar Item</button>
+        <button type="button" class="add-btn secondary"
+            onclick="adicionarItem(${id})">+ Adicionar Item</button>
     `;
     document.getElementById('colaboradores-lista').appendChild(card);
     adicionarItem(id);
 }
 
 function adicionarItem(colId) {
-    const iid     = Date.now();
-    const box     = document.getElementById(`itens-col-${colId}`);
+    const iid  = Date.now();
+    const box  = document.getElementById(`itens-col-${colId}`);
     const isFirst = box.children.length === 0;
-    const div     = document.createElement('div');
+    const div  = document.createElement('div');
     div.className = 'item-epi';
     div.id = `item-${iid}`;
     div.innerHTML = `
@@ -413,8 +544,10 @@ function adicionarItem(colId) {
             <label>Item *</label>
             <select class="item-tipo" onchange="updateTamanhos(${iid})">
                 <option value="">Selecione o item</option>
-                <option>Bota</option><option>Calça</option>
-                <option>Camisa</option><option>Capacete</option>
+                <option>Bota</option>
+                <option>Calça</option>
+                <option>Camisa</option>
+                <option>Capacete</option>
             </select>
         </div>
         <div class="form-group" id="tam-group-${iid}">
@@ -437,13 +570,23 @@ function updateTamanhos(iid) {
     const tamSel = document.getElementById(`tam-${iid}`);
     const tamGrp = document.getElementById(`tam-group-${iid}`);
     tamSel.innerHTML = '<option value="">Selecione o tamanho</option>';
-    const map = { Bota:['38','39','40','41','42','43','44'], Calça:['P','M','G','GG','XG'], Camisa:['P','M','G','GG','XG'] };
+
+    const map = {
+        Bota:   ['38','39','40','41','42','43','44'],
+        Calça:  ['P','M','G','GG','XG'],
+        Camisa: ['P','M','G','GG','XG']
+    };
+
     if (sel === 'Capacete') {
         tamGrp.style.display = 'none';
         tamSel.innerHTML = '<option value="U" selected>U</option>';
     } else {
         tamGrp.style.display = 'block';
-        (map[sel] || []).forEach(t => { const o = document.createElement('option'); o.value = o.textContent = t; tamSel.appendChild(o); });
+        (map[sel] || []).forEach(t => {
+            const o = document.createElement('option');
+            o.value = o.textContent = t;
+            tamSel.appendChild(o);
+        });
     }
 }
 
@@ -464,20 +607,28 @@ function coletarDadosColaboradores() {
     return result;
 }
 
-function toggleQuantidade(chave, qtd, btn) {
-    btn.parentElement.querySelectorAll('.quantidade-btn').forEach(b => b.classList.remove('selected'));
-    if (formData.estoque[chave] === qtd) { formData.estoque[chave] = null; }
-    else { formData.estoque[chave] = qtd; btn.classList.add('selected'); }
+function toggleQuantidade(item, qtd, btn) {
+    btn.parentElement.querySelectorAll('.quantidade-btn')
+       .forEach(b => b.classList.remove('selected'));
+    if (formData.estoque[item] === qtd) {
+        formData.estoque[item] = null;
+    } else {
+        formData.estoque[item] = qtd;
+        btn.classList.add('selected');
+    }
 }
 
-// ─── ENVIAR SOLICITAÇÃO ───────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
+// ENVIAR SOLICITAÇÃO
+// ─────────────────────────────────────────────────────────────
 function enviarSolicitacao(btn) {
-    btn.disabled  = true;
-    btn.innerHTML = '⏳ Enviando... <span class="spinner"></span>';
+    btn.textContent = '⏳ Enviando...';
+    btn.disabled = true;
 
-    const dados = {
+    const payload = {
         tipo:          'Nova Solicitação de EPI',
         timestamp:     new Date().toISOString(),
+        idPedido:      proximoIdPedido,   // ← ID já gerado pelo servidor
         obra:          formData.obra,
         encarregado:   formData.encarregado,
         colaboradores: formData.colaboradores,
@@ -485,34 +636,47 @@ function enviarSolicitacao(btn) {
     };
 
     fetch(SCRIPT_URL, {
-        method: 'POST', mode: 'no-cors',
+        method:  'POST',
+        mode:    'no-cors',
         headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify(dados)
+        body:    JSON.stringify(payload)
     })
-    .then(() => mostrarSucesso('✅ Solicitação Enviada!', 'Verifique o ID na planilha para confirmar depois:', 'Consulte a planilha 📊'))
-    .catch(() => { alert('Erro ao enviar. Verifique sua conexão.'); btn.disabled = false; btn.innerHTML = '📤 Enviar Solicitação'; });
+    .then(() => {
+        const idExibir = proximoIdPedido || '—';
+        document.getElementById('succ-title').textContent      = '✅ Solicitação Enviada!';
+        document.getElementById('succ-sub').textContent        = 'Anote este ID para confirmar a entrega depois:';
+        document.getElementById('succ-id').textContent         = idExibir;
+        document.getElementById('succ-instrucao').textContent  =
+            'Use esse número na tela de "Confirmação de Entrega".';
+        showOnly('success-message');
+        document.getElementById('success-message').classList.add('show');
+    })
+    .catch(() => {
+        alert('Erro ao enviar. Verifique sua conexão.');
+        btn.textContent = '📤 Enviar Solicitação';
+        btn.disabled = false;
+    });
 }
 
-// ─── BUSCAR PEDIDO ────────────────────────────────────────────────────────────
-// IDs usados: "input-id-pedido" (campo) e "btn-buscar" (botão)
+// ─────────────────────────────────────────────────────────────
+// BUSCAR PEDIDO
+// ─────────────────────────────────────────────────────────────
 function buscarPedido() {
-    const campo = document.getElementById('input-id-pedido');   // ← ID correto
-    const id    = campo.value.trim().toUpperCase();
-    if (!id) { alert('Digite o ID do pedido antes de buscar.'); return; }
+    const idPedido = document.getElementById('input-id-pedido').value.trim().toUpperCase();
+    if (!idPedido) { alert('Digite o ID do pedido.'); return; }
 
-    // Reset
-    document.getElementById('pedido-info-card').style.display   = 'none';
-    document.getElementById('itens-box').style.display          = 'none';
-    document.getElementById('campos-confirmacao').style.display = 'none';
+    document.getElementById('pedido-info-card').style.display = 'none';
+    document.getElementById('itens-box').style.display        = 'none';
+    document.getElementById('lista-itens-cb').innerHTML       = '';
 
     const btn = document.getElementById('btn-buscar');
-    btn.disabled  = true;
+    btn.disabled = true;
     btn.innerHTML = '⏳ <span class="spinner"></span>';
 
-    fetch(`${SCRIPT_URL}?acao=buscar&idPedido=${encodeURIComponent(id)}`)
+    fetch(`${SCRIPT_URL}?acao=buscar&idPedido=${encodeURIComponent(idPedido)}`)
         .then(r => r.json())
         .then(data => {
-            btn.disabled    = false;
+            btn.disabled = false;
             btn.textContent = '🔍 Buscar';
 
             if (data.status === 'success') {
@@ -523,54 +687,56 @@ function buscarPedido() {
                 document.getElementById('pedido-info-card').style.display = 'block';
 
                 const lista = document.getElementById('lista-itens-cb');
-                lista.innerHTML = '';
                 const itens = Array.isArray(data.itens) ? data.itens : [];
 
                 if (!itens.length) {
-                    lista.innerHTML = '<p style="color:#888">Nenhum item encontrado para este pedido.</p>';
+                    lista.innerHTML = '<p style="color:#888">Nenhum item encontrado.</p>';
                 } else {
                     itens.forEach((txt, i) => {
                         const row = document.createElement('div');
                         row.className = 'item-cb-row checked';
-                        const cb  = document.createElement('input');
-                        cb.type    = 'checkbox';
-                        cb.id      = `cb-item-${i}`;
-                        cb.checked = true;
+
+                        const cb = document.createElement('input');
+                        cb.type     = 'checkbox';
+                        cb.id       = `cb-item-${i}`;
+                        cb.checked  = true;
                         cb.onchange = () => row.classList.toggle('checked', cb.checked);
+
                         const lbl = document.createElement('label');
                         lbl.htmlFor     = `cb-item-${i}`;
                         lbl.textContent = txt;
+
                         row.appendChild(cb);
                         row.appendChild(lbl);
                         lista.appendChild(row);
                     });
                 }
 
-                document.getElementById('itens-box').style.display          = 'block';
-                document.getElementById('campos-confirmacao').style.display = 'block';
+                document.getElementById('itens-box').style.display = 'block';
 
             } else if (data.status === 'not_found') {
-                alert(`Pedido "${id}" não encontrado. Verifique o ID e tente novamente.`);
+                alert(`Pedido "${idPedido}" não encontrado. Verifique o ID.`);
             } else {
-                alert('Erro ao buscar: ' + (data.message || 'Erro desconhecido'));
+                alert('Erro: ' + (data.message || 'erro desconhecido'));
             }
         })
         .catch(err => {
-            btn.disabled    = false;
+            btn.disabled = false;
             btn.textContent = '🔍 Buscar';
             console.error(err);
             alert('Erro de conexão. Tente novamente.');
         });
 }
 
-// ─── ENVIAR CONFIRMAÇÃO ───────────────────────────────────────────────────────
-// IDs usados: "input-id-pedido", "input-data-entrega", "input-observacao"
+// ─────────────────────────────────────────────────────────────
+// ENVIAR CONFIRMAÇÃO
+// ─────────────────────────────────────────────────────────────
 function enviarConfirmacao(btn) {
-    const idPedido    = document.getElementById('input-id-pedido').value.trim().toUpperCase();   // ← ID correto
-    const dataEntrega = document.getElementById('input-data-entrega').value;                      // ← ID correto
-    const observacao  = document.getElementById('input-observacao').value.trim();                 // ← ID correto
+    const idPedido    = document.getElementById('input-id-pedido').value.trim().toUpperCase();
+    const dataEntrega = document.getElementById('input-data-entrega').value;
+    const observacao  = document.getElementById('input-observacao').value.trim();
 
-    if (!idPedido)    { alert('Nenhum pedido selecionado. Faça a busca primeiro.'); return; }
+    if (!idPedido)    { alert('Busque um pedido antes de confirmar.'); return; }
     if (!dataEntrega) { alert('Informe a data da entrega.'); return; }
 
     const itensEntregues = [];
@@ -578,50 +744,53 @@ function enviarConfirmacao(btn) {
     document.querySelectorAll('#lista-itens-cb .item-cb-row').forEach(row => {
         const cb  = row.querySelector('input[type="checkbox"]');
         const txt = row.querySelector('label').textContent;
-        (cb && cb.checked ? itensEntregues : itensPendentes).push(txt);
+        if (cb && cb.checked) itensEntregues.push(txt);
+        else                  itensPendentes.push(txt);
     });
 
-    btn.disabled  = true;
-    btn.innerHTML = '⏳ Confirmando... <span class="spinner"></span>';
+    btn.textContent = '⏳ Confirmando...';
+    btn.disabled = true;
 
     fetch(SCRIPT_URL, {
-        method: 'POST', mode: 'no-cors',
+        method:  'POST',
+        mode:    'no-cors',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({
-            tipo: 'Confirmação de Entrega', timestamp: new Date().toISOString(),
-            idPedido, dataEntrega, observacao, itensEntregues, itensPendentes
+            tipo:           'Confirmação de Entrega',
+            timestamp:      new Date().toISOString(),
+            idPedido,
+            dataEntrega,
+            observacao,
+            itensEntregues,
+            itensPendentes
         })
     })
     .then(() => {
-        mostrarSucesso('✅ Entrega Confirmada!', 'Pedido atualizado na planilha:', idPedido);
+        document.getElementById('succ-title').textContent     = '✅ Entrega Confirmada!';
+        document.getElementById('succ-sub').textContent       = 'Pedido atualizado:';
+        document.getElementById('succ-id').textContent        = idPedido;
+        document.getElementById('succ-instrucao').textContent = '';
+        showOnly('success-message');
+        document.getElementById('success-message').classList.add('show');
         resetConfirmacao();
     })
     .catch(() => {
         alert('Erro ao confirmar. Verifique sua conexão.');
-        btn.disabled  = false;
-        btn.innerHTML = '✅ Confirmar Entrega';
+        btn.textContent = '✅ Confirmar Entrega';
+        btn.disabled = false;
     });
 }
 
-// ─── HELPERS ──────────────────────────────────────────────────────────────────
-function mostrarSucesso(titulo, subtitulo, id) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.getElementById('succ-title').textContent = titulo;
-    document.getElementById('succ-sub').textContent   = subtitulo;
-    document.getElementById('succ-id').textContent    = id;
-    const el = document.getElementById('success-message');
-    el.style.display = 'block';
-    el.classList.add('show');
-}
-
+// ─────────────────────────────────────────────────────────────
+// RESET / NOVO FORMULÁRIO
+// ─────────────────────────────────────────────────────────────
 function resetConfirmacao() {
-    document.getElementById('input-id-pedido').value           = '';
-    document.getElementById('input-data-entrega').valueAsDate  = new Date();
-    document.getElementById('input-observacao').value          = '';
-    document.getElementById('pedido-info-card').style.display  = 'none';
-    document.getElementById('itens-box').style.display         = 'none';
-    document.getElementById('campos-confirmacao').style.display = 'none';
-    document.getElementById('lista-itens-cb').innerHTML        = '';
+    document.getElementById('input-id-pedido').value          = '';
+    document.getElementById('input-data-entrega').valueAsDate = new Date();
+    document.getElementById('input-observacao').value         = '';
+    document.getElementById('pedido-info-card').style.display = 'none';
+    document.getElementById('itens-box').style.display        = 'none';
+    document.getElementById('lista-itens-cb').innerHTML       = '';
 }
 
 function novoFormulario() {
@@ -630,10 +799,9 @@ function novoFormulario() {
     document.getElementById('colaboradores-lista').innerHTML = '';
     formData = { obra: '', encarregado: '', colaboradores: [], estoque: {} };
     colaboradorCounter = 0;
+    proximoIdPedido    = null;
     document.querySelectorAll('.quantidade-btn').forEach(b => b.classList.remove('selected'));
-    const el = document.getElementById('success-message');
-    el.classList.remove('show');
-    el.style.display = 'none';
+    document.getElementById('success-message').classList.remove('show');
     showOnly('selecao-inicial');
 }
 </script>
